@@ -1,5 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "credit-card-fraud-anomaly"
-version = "0.1.0"
-authors = [{ name="Geno Joshua", email="133131809+GenoJ83@users.noreply.github.com" }]
-requires-python = ">=3.9"
+version = "1.1.0"
+description = "Imbalanced credit-card fraud detection pipeline with leakage-free temporal evaluation, cost-sensitive thresholding, and CLI scoring"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Geno Joshua", email = "133131809+GenoJ83@users.noreply.github.com" }]
+requires-python = ">=3.10"
+keywords = ["fraud-detection", "anomaly-detection", "imbalanced-learning", "machine-learning", "fintech"]
+dependencies = ["numpy>=1.24.0", "scipy>=1.10.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0", "pytest-cov>=4.1.0", "ruff>=0.6.0", "mypy>=1.10.0"]
+
+[project.scripts]
+fraud-detect = "src.cli.fraud_cli:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+check_untyped_defs = true
